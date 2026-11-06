@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light;
+  --ink: #17233b;
+  --muted: #5b677a;
+  --line: #dce3ed;
+  --blue: #275dc8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f6fa; color: var(--ink); font-family: "Segoe UI", "Yu Gothic", Meiryo, sans-serif; font-size: 16px; line-height: 1.7; }
+a { color: var(--blue); }
+button, input { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #849fe6; outline-offset: 3px; }
+.page { width: min(100% - 48px, 1000px); margin: 44px auto 54px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+.eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--blue); }
+h1 { margin: 0; font-size: 34px; line-height: 1.4; }
+h2 { margin: 0; font-size: 20px; }
+p { margin: 0; }
+.lead { margin-top: 8px; color: var(--muted); }
+.preview-badge, .role { white-space: nowrap; border-radius: 6px; padding: 5px 11px; font-size: 12px; font-weight: 600; color: #415471; background: #edf1f7; }
+.notice { padding: 17px 21px; margin-bottom: 24px; border-left: 4px solid #c58c31; background: #fff8e9; font-size: 14px; }
+.notice strong, .notice span { display: block; }
+.notice a { display: inline-block; margin-top: 5px; }
+.panel { margin-bottom: 24px; padding: 26px 28px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.section-description { margin-top: 5px; color: var(--muted); font-size: 14px; }
+.task-entry { display: flex; align-items: flex-end; gap: 14px; }
+.field { flex: 1; min-width: 0; }
+.field label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+input[type="text"] { width: 100%; min-width: 0; padding: 10px 13px; border: 1px solid #bfcadb; border-radius: 6px; background: #fff; color: var(--ink); }
+input[type="text"]:disabled { background: #f8fafc; color: var(--muted); }
+input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--blue); }
+.field-note { margin-top: 9px; color: var(--muted); font-size: 13px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 20px; border: 1px solid var(--blue); border-radius: 6px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.button:hover:not(:disabled) { filter: brightness(.94); }
+.button:disabled { cursor: default; opacity: .66; }
+.button-secondary { border-color: #cbd5e3; color: #354d70; background: #fff; }
+.button-danger { border-color: #eed4d5; background: #fff5f5; color: #ac3c46; }
+.table-wrap { overflow-x: auto; }
+.task-table { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; }
+.task-table th { padding: 11px 12px; background: #f5f7fb; color: var(--muted); font-size: 12px; font-weight: 600; }
+.task-table td { padding: 19px 12px; border-bottom: 1px solid #e8edf4; vertical-align: middle; }
+.task-table tbody tr:last-child td { border-bottom: 0; }
+.id-column { width: 60px; }
+.actions-column { width: 178px; }
+.task-id { color: var(--muted); font-size: 14px; }
+.task-title { overflow-wrap: anywhere; }
+.status { display: inline-block; min-width: 58px; padding: 3px 9px; border-radius: 5px; background: #f0f2f5; color: #5a6576; text-align: center; white-space: nowrap; font-size: 12px; font-weight: 600; }
+.status.is-done { background: #eaf6ee; color: #257547; }
+.actions { display: flex; gap: 8px; }
+.actions form { margin: 0; }
+.actions .button { min-height: 36px; padding: 6px 12px; font-size: 12px; }
+.help { padding: 0 3px; color: var(--muted); font-size: 14px; }
+.help h2 { margin-bottom: 7px; font-size: 15px; color: #40516b; }
+.help p + p { margin-top: 6px; }
+.muted { color: var(--muted); font-size: 12px; }
+.empty-state { padding: 36px 12px; text-align: center; color: var(--muted); }
+.edit-page { max-width: 660px; }
+.edit-form { display: grid; gap: 24px; }
+.check-label { display: flex; align-items: center; gap: 9px; }
+.form-actions { display: flex; gap: 12px; }
+.error-page .panel p { margin: 16px 0 22px; }
+@media (max-width: 600px) {
+  .page { width: calc(100% - 28px); margin-top: 24px; }
+  .page-header { align-items: flex-start; gap: 10px; }
+  h1 { font-size: 28px; }
+  .panel { padding: 21px 17px; }
+  .task-entry { align-items: stretch; flex-direction: column; }
+}
