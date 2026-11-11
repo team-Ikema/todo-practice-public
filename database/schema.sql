@@ -1,0 +1,12 @@
+CREATE DATABASE IF NOT EXISTS todo_practice
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE todo_practice;
+
+CREATE TABLE IF NOT EXISTS tasks (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  title VARCHAR(100) NOT NULL,
+  is_done TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  CONSTRAINT chk_tasks_is_done CHECK (is_done IN (0, 1))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

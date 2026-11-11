@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todoアプリ｜画面見本</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div><p class="eyebrow">TEAM TODO</p><h1>Todoアプリ</h1><p class="lead">やることを確認して、ひとつずつ進めよう。</p></div>
+      <span class="preview-badge">画面見本</span>
+    </header>
+
+    <aside class="notice">
+      <strong>これはHTMLの画面見本です。</strong>
+      <span>固定のサンプル3件を表示しています。操作は、4人がPHPで実装します。</span>
+      <a href="index.php">PHPの練習画面を開く →</a>
+    </aside>
+
+    <section class="panel" aria-labelledby="create-heading">
+      <div class="section-header"><h2 id="create-heading">タスクを追加</h2><span class="role">Create</span></div>
+      <!-- Create担当：index.php側のフォームからPOSTされたtitleを登録します。 -->
+      <div class="task-entry">
+        <div class="field"><label for="new-title">タスク名</label><input id="new-title" name="title" type="text" maxlength="100" placeholder="例：Gitの基本操作を復習する" disabled></div>
+        <button class="button" type="button" disabled>追加する</button>
+      </div>
+      <p class="field-note">1〜100文字。新しいタスクは「未完了」で登録します。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="list-heading">
+      <div class="section-header"><div><h2 id="list-heading">タスク一覧</h2><p class="section-description">新しいタスクから順に表示します。</p></div><span class="role">Read</span></div>
+      <div class="table-wrap">
+        <table class="task-table">
+          <thead><tr><th scope="col" class="id-column">ID</th><th scope="col">タスク</th><th scope="col">状態</th><th scope="col" class="actions-column">操作</th></tr></thead>
+          <tbody>
+            <!-- Read担当：DBから取得したタスクを、この行の形で繰り返し表示します。 -->
+            <tr><td class="task-id">3</td><td class="task-title">チームでレビューする</td><td><span class="status is-done">完了</span></td><td><div class="actions"><button type="button" class="button button-secondary" disabled>編集</button><button type="button" class="button button-danger" disabled>削除</button></div></td></tr>
+            <tr><td class="task-id">2</td><td class="task-title">プルリクエストを作る</td><td><span class="status">未完了</span></td><td><div class="actions"><button type="button" class="button button-secondary" disabled>編集</button><button type="button" class="button button-danger" disabled>削除</button></div></td></tr>
+            <tr><td class="task-id">1</td><td class="task-title">Gitの基本操作を復習する</td><td><span class="status">未完了</span></td><td><div class="actions"><button type="button" class="button button-secondary" disabled>編集</button><button type="button" class="button button-danger" disabled>削除</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="help"><h2>使い方</h2><p>タスクを追加し、「編集」から名前や完了状態を変更します。不要になったタスクは「削除」で取り除きます。</p><p class="muted">画面見本の入力欄とボタンは無効です。実際の操作は、CRUD実装後の index.php で行います。</p></footer>
+  </main>
+</body>
+</html>
