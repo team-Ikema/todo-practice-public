@@ -1,48 +1,44 @@
-# 第2回：AIの画面見本を使い、4人でCRUDを実装する
+# 第2回：CRUDと共通の一覧画面を4人で実装する
 
-更新日：2026年11月6日
+更新日：2026年11月11日
 
-AIが一覧画面の見本 `index.html` と共通のPHP・DB・CSSを用意し、4人がCreate・Read・Update・Deleteを1つずつ実装します。実際の一覧は `index.php` です。従来の「画面を4区画に分ける案」から、このCRUD分担案へ変更しました。
+AIの `index.html` を画面見本として、4人がPHPのCRUD処理と、同じ `index.php` への画面の組み込みを担当します。レビュー後の追加修正、作業ブランチへのmain取り込み、競合の解消も練習します。
 
 ## 読む順番
 
 | 資料 | 内容 |
 |---|---|
-| [要件定義・仕様](01-requirements.md) | 完成後の動作、DBの項目、URLと送信項目 |
-| [一覧画面](02-screen-design-overview.png)・[編集画面](02-screen-design-edit.png) | AIが用意した画面の見本 |
-| [CRUDとDBの関係](02-screen-design-components.png) | 4人が実装する処理と共有するDB |
-| [担当・進め方・確認](03-team-workflow.md) | 作業範囲、共通関数、Gitの手順、確認リスト |
+| [要件定義・仕様](01-requirements.md) | 完成後の動作、DB、URL、Git練習の完了条件 |
+| [一覧画面](02-screen-design-overview.png)・[編集画面](02-screen-design-edit.png) | 完成時の画面見本 |
+| [共同編集とDBの図](02-screen-design-components.png) | 各自のCRUDと共通index.phpの関係 |
+| [担当・実装・確認](03-team-workflow.md) | 編集する範囲、共通関数、動作確認 |
+| [Gitの練習手順](04-git-practice.md) | PRへの修正追加、main取り込み、2回の競合練習 |
 
-このフォルダはOutput側の配布用資料です。同じ設計書をリポジトリの `docs/todo-design/` にも配置します。アプリの仕様と起動方法は、リポジトリ直下のREADMEに記載します。
+## 共通土台と4人の分担
 
-## AIが準備するものと、4人が実装するもの
-
-| 準備する人 | 範囲 |
+| 人 | 担当 |
 |---|---|
-| AI | `index.html`、共通CSS、PHPの表示枠、DBのSQL、接続と入力チェック、編集フォーム、機能別の確認フォーム |
-| A：Create | `create.php` の登録処理 |
-| B：Read | `index.php` のDB読込処理 |
-| C：Update | `update.php` の1件取得と更新処理 |
-| D：Delete | `delete.php` の削除処理 |
+| AI | HTML見本、共通CSS、DB定義、接続・検証、編集フォーム、確認フォーム、PHPの骨組み |
+| A | `create.php` ＋ `index.php` の追加フォーム・入力の説明 |
+| B | `index.php` のDB取得・IDとタスク名の表示・一覧の説明 |
+| C | `update.php` ＋ `index.php` の状態表示・編集リンク |
+| D | `delete.php` ＋ `index.php` の削除フォーム |
 
-SQLで登録・取得・更新・削除する処理本体は、まだ実装していません。初期状態では `index.php` にタスクが表示されず、未実装処理への正規の操作はHTTP 501になります。
+CRUDのSQL処理とindex.phpの担当部品はTODOです。実装前のindex.phpには入力場所の案内と空の一覧が出ます。画面を完成させた結果はindex.htmlの見本に合わせます。
 
-## 最初に共通土台をmainへ取り込む
+## この別案をmainへ取り込んでから、全員が分岐する
 
-1. 4人で仕様とA〜Dの対応を決める。
-2. 今回の共通土台を準備用PRでレビューし、mainへマージする。
-3. 全員がmainをpullし、各自のXAMPPでDBを準備する。
-4. そのmainから、各自のCRUD担当ブランチを作る。
+1. この共通土台のPRをレビューし、mainへ取り込む。
+2. 全員がmainをpullし、各自のXAMPPでDBを準備する。
+3. 4人全員が、その時点のmainから担当ブランチを作る。
+4. [Gitの練習手順](04-git-practice.md)の順番で進める。最初のPRはレビュー後すぐにマージしない。
 
-共通土台の作業ブランチ名は `chore/crud-starter` です。担当ブランチは、土台をmainに取り込んでから作ります。不明点や仕様変更はPRで相談し、他の3人に共有します。
+共通土台は `chore/shared-crud-practice` ブランチです。自分の機能が正しく動くことに加え、他人の変更と組み合わせて動くことを確認します。DBの内容は各自のPCに保存され、コードのpullでは同期されません。
 
-## 用語
+## 元の案へ戻りたい場合
 
-| 用語 | 意味 |
-|---|---|
-| CRUD | Create：追加、Read：取得・一覧、Update：更新、Delete：削除 |
-| main | レビューを終えた変更を集める共通ブランチ |
-| PR | 変更を確認してmainへ取り込むための依頼 |
-| PDO | PHPからDBを操作するために使う仕組み |
+元の案は[PR #5](https://github.com/team-Ikema/todo-practice/pull/5)と `chore/crud-starter` ブランチに残しています。元案のコミットは `0d21bb6becdd078f1ad88c1e2aea9e4896490500` です。
 
-この分担と仕様は、このチャットでの修正依頼に基づく学習用の案です。Gitの進め方は[GitHub公式のGitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)を参考にしています。
+この別案をまだマージしていなければ、別案のPRを閉じて元のPR #5を採用できます。マージ後は、その変更を取り消すPRでコードを戻します。DBに行った登録・更新・削除は、Gitでは元に戻りません。
+
+Output側の資料は `todo-practice-shared-design` に保存し、旧資料の `todo-practice-design` は残します。この分担と演習は、チャットでの依頼を具体化したものです。

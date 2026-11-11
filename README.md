@@ -4,18 +4,18 @@
 
 ## 現在の状態
 
-共通の画面・DB定義・接続処理・入力チェックを用意した、CRUD実装前の土台です。データを登録・取得・更新・削除する処理は、担当者が各PHPファイルのTODOに実装します。
+画面見本・DB定義・接続処理・入力チェックを用意した、CRUD実装前の土台です。担当者が各PHPファイルのTODOと、共通の `index.php` の画面部品を実装します。完成時の一覧の見た目は `index.html` で確認できます。
 
 | ファイル | 用途 |
 |---|---|
 | `index.html` | AIが作った一覧画面の見本。固定データ3件を表示し、操作は無効 |
-| `index.php` | 実際の一覧画面。DBから読み込む処理を実装する |
+| `index.php` | 実際の一覧の骨組み。読込・追加フォーム・状態表示・編集リンク・削除フォームを組み込む |
 | `create.php` | 追加処理の実装先 |
 | `update.php` | 編集画面・更新処理の実装先 |
 | `delete.php` | 削除処理の実装先 |
 | `practice.php` | 一覧が未実装でも、追加・編集・削除を送信できる確認フォーム |
 
-`index.php` は、初期状態では空の一覧を表示します。未実装の処理は、正規の操作時に「未実装」の画面（HTTP 501）を表示します。
+`index.php` は、初期状態では追加フォーム等の実装場所と空の一覧を表示します。各処理は `practice.php` からも確認できます。未実装の処理は、正規の操作時に「未実装」の画面（HTTP 501）を表示します。
 
 ## 完成後の仕様
 
@@ -91,4 +91,4 @@ DB接続、入力値の検証、表示時の文字変換、CSRFトークン、�
 
 ## 設計書
 
-[要件定義](docs/todo-design/01-requirements.md)、[一覧の画面設計](docs/todo-design/02-screen-design-overview.png)、[編集の画面設計](docs/todo-design/02-screen-design-edit.png)、[CRUDとDBの関係](docs/todo-design/02-screen-design-components.png)、[4人の実装手順](docs/todo-design/03-team-workflow.md)を参照してください。
+[要件定義](docs/todo-design/01-requirements.md)、[一覧の画面設計](docs/todo-design/02-screen-design-overview.png)、[編集の画面設計](docs/todo-design/02-screen-design-edit.png)、[共同編集とDBの関係](docs/todo-design/02-screen-design-components.png)、[4人の実装手順](docs/todo-design/03-team-workflow.md)、[Gitの練習手順](docs/todo-design/04-git-practice.md)を参照してください。

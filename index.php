@@ -2,8 +2,8 @@
 declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 
-// TODO（B / Read）：db()でDBに接続し、tasksをidの降順で取得する。
-// 取得した配列を$tasksに代入する。下のHTMLは表示用に用意済み。
+// TODO（B / Read）：db()でtasksをidの降順に取得し、$tasksに代入する。
+// 下の一覧のID・タスク名の表示もBが実装する。
 $tasks = [];
 ?>
 <!DOCTYPE html>
@@ -21,17 +21,14 @@ $tasks = [];
       <a class="preview-badge" href="index.html">HTML画面見本</a>
     </header>
 
-    <!-- TODO（B）：Readを実装して表示確認が済んだら、この案内を削除する。 -->
-    <aside class="notice"><strong>現在はCRUD実装前の共通土台です。</strong><span>BさんがDBの読み込みを実装すると、下にタスクが表示されます。各ボタンの処理も担当者が実装します。</span></aside>
+    <!-- B：4人の一覧への組み込みまで完了したら、この案内を削除する。 -->
+    <aside class="notice"><strong>現在は共同編集演習用の骨組みです。</strong><span>A＝追加フォーム、B＝一覧、C＝状態と編集リンク、D＝削除フォームを、このindex.phpに実装します。</span><a href="practice.php">個別処理の確認フォームを開く →</a></aside>
 
     <section class="panel" aria-labelledby="create-heading">
       <div class="section-header"><h2 id="create-heading">タスクを追加</h2><span class="role">Create</span></div>
-      <form class="task-entry" action="create.php" method="post">
-        <?= csrf_field() ?>
-        <div class="field"><label for="new-title">タスク名</label><input id="new-title" name="title" type="text" maxlength="100" required placeholder="例：Gitの基本操作を復習する"></div>
-        <button class="button" type="submit">追加する</button>
-      </form>
-      <p class="field-note">1〜100文字。新しいタスクは「未完了」で登録します。</p>
+      <!-- A：見本の追加フォームを参考に、POST create.phpへのフォームを作る。 -->
+      <!-- name="title"、csrf_field()、maxlength="100"、requiredを使う。 -->
+      <p class="empty-state">A：ここにタスクの追加フォームを実装します。</p>
     </section>
 
     <section class="panel" aria-labelledby="list-heading">
@@ -45,17 +42,17 @@ $tasks = [];
             <tbody>
               <?php foreach ($tasks as $task): ?>
                 <tr>
-                  <td class="task-id"><?= (int) $task['id'] ?></td>
-                  <td class="task-title"><?= h($task['title']) ?></td>
-                  <td><span class="status <?= (int) $task['is_done'] === 1 ? 'is-done' : '' ?>"><?= (int) $task['is_done'] === 1 ? '完了' : '未完了' ?></span></td>
-                  <td><div class="actions">
-                    <a class="button button-secondary" href="update.php?id=<?= (int) $task['id'] ?>">編集</a>
-                    <form action="delete.php" method="post">
-                      <?= csrf_field() ?>
-                      <input type="hidden" name="id" value="<?= (int) $task['id'] ?>">
-                      <button type="submit" class="button button-danger">削除</button>
-                    </form>
-                  </div></td>
+                  <!-- B：IDは整数化、タスク名はh()を使って表示する。 -->
+                  <td class="task-id"><!-- B：ID --></td>
+                  <td class="task-title"><!-- B：タスク名 --></td>
+
+
+                  <!-- C：is_doneに応じて「完了」「未完了」を表示する。 -->
+                  <td><!-- C：状態表示 --></td>
+
+
+                  <!-- CとD：次の同じ操作欄を、各自のブランチで変更する。 -->
+                  <td><div class="actions"><!-- C：編集リンク / D：削除フォーム --></div></td>
                 </tr>
               <?php endforeach; ?>
             </tbody>
@@ -64,7 +61,14 @@ $tasks = [];
       <?php endif; ?>
     </section>
 
-    <footer class="help"><h2>使い方</h2><p>タスクを追加し、「編集」から名前や完了状態を変更します。不要になったタスクは「削除」で取り除きます。</p></footer>
+    <footer class="help">
+      <h2>使い方</h2>
+      <!-- AとB：次の同じ説明行を、各自の機能に合わせて変更する。 -->
+      <p id="entry-help">入力したタスクを一覧で確認します。</p>
+
+
+      <p>編集からタスク名と完了状態を変更できます。削除は指定した1件に対して行います。</p>
+    </footer>
   </main>
 </body>
 </html>
