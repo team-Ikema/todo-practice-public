@@ -48,11 +48,11 @@ $tasks = [];
 
 
                   <!-- C：is_doneに応じて「完了」「未完了」を表示する。 -->
-                  <td><!-- C：状態表示 --></td>
+                  <td><?= (int) $task['is_done'] === 1 ? '完了' : '未完了' ?></td>
 
 
                   <!-- CとD：次の同じ操作欄を、各自のブランチで変更する。 -->
-                  <td><div class="actions"><!-- C：編集リンク / D：削除フォーム --></div></td>
+                  <td><div class="actions"><a href="update.php?id=<?= (int) $task['id'] ?>">編集</a></div></td>
                 </tr>
               <?php endforeach; ?>
             </tbody>
