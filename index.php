@@ -51,8 +51,13 @@ $tasks = [];
                   <td><!-- C：状態表示 --></td>
 
 
-                  <!-- CとD：次の同じ操作欄を、各自のブランチで変更する。 -->
-                  <td><div class="actions"><!-- C：編集リンク / D：削除フォーム --></div></td>
+                  <td><div class="actions"><!-- C：編集リンク / D：削除フォーム -->
+                    <form action="delete.php" method="post">
+                      <?= csrf_field() ?>
+                      <input type="hidden" name="id" value="<?= h($task['id']) ?>">
+                      <button class="button button-danger" type="submit">削除</button>
+                    </form>
+                  </div></td>
                 </tr>
               <?php endforeach; ?>
             </tbody>
