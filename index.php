@@ -1,5 +1,4 @@
 <?php
-
 declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 
@@ -9,22 +8,16 @@ $tasks = [];
 ?>
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Todoアプリ</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
-
 <body>
   <main class="page">
     <header class="page-header">
-      <div>
-        <p class="eyebrow">TEAM TODO</p>
-        <h1>Todoアプリ</h1>
-        <p class="lead">やることを確認して、ひとつずつ進めよう。</p>
-      </div>
+      <div><p class="eyebrow">TEAM TODO</p><h1>Todoアプリ</h1><p class="lead">やることを確認して、ひとつずつ進めよう。</p></div>
       <a class="preview-badge" href="index.html">HTML画面見本</a>
     </header>
 
@@ -53,25 +46,13 @@ $tasks = [];
     </section>
 
     <section class="panel" aria-labelledby="list-heading">
-      <div class="section-header">
-        <div>
-          <h2 id="list-heading">タスク一覧</h2>
-          <p class="section-description">新しいタスクから順に表示します。</p>
-        </div><span class="role">Read</span>
-      </div>
+      <div class="section-header"><div><h2 id="list-heading">タスク一覧</h2><p class="section-description">新しいタスクから順に表示します。</p></div><span class="role">Read</span></div>
       <?php if ($tasks === []): ?>
         <p class="empty-state">タスクがありません。上の入力欄から追加してください。</p>
       <?php else: ?>
         <div class="table-wrap">
           <table class="task-table">
-            <thead>
-              <tr>
-                <th scope="col" class="id-column">ID</th>
-                <th scope="col">タスク</th>
-                <th scope="col">状態</th>
-                <th scope="col" class="actions-column">操作</th>
-              </tr>
-            </thead>
+            <thead><tr><th scope="col" class="id-column">ID</th><th scope="col">タスク</th><th scope="col">状態</th><th scope="col" class="actions-column">操作</th></tr></thead>
             <tbody>
               <?php foreach ($tasks as $task): ?>
                 <tr>
@@ -85,9 +66,7 @@ $tasks = [];
 
 
                   <!-- CとD：次の同じ操作欄を、各自のブランチで変更する。 -->
-                  <td>
-                    <div class="actions"><!-- C：編集リンク / D：削除フォーム --></div>
-                  </td>
+                  <td><div class="actions"><!-- C：編集リンク / D：削除フォーム --></div></td>
                 </tr>
               <?php endforeach; ?>
             </tbody>
@@ -101,9 +80,9 @@ $tasks = [];
       <!-- AとB：次の同じ説明行を、各自の機能に合わせて変更する。 -->
       <p id="entry-help">タスク名を入力して「追加する」を押してください。</p>
 
+
       <p>編集からタスク名と完了状態を変更できます。削除は指定した1件に対して行います。</p>
     </footer>
   </main>
 </body>
-
 </html>

@@ -20,5 +20,3 @@ $stmt->execute(['title' => $title]);
 
 // 3. redirect_to_list()で一覧へ戻る。
 redirect_to_list();
-// 完成したら、下のnot_implemented()を取り除く。
-// not_implemented('Create');
