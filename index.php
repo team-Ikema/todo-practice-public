@@ -2,9 +2,10 @@
 declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 
-// TODO（B / Read）：db()でtasksをidの降順に取得し、$tasksに代入する。
+// tasksをIDの降順で取得する。
 // 下の一覧のID・タスク名の表示もBが実装する。
-$tasks = [];
+$stmt = db()->query('SELECT id, title, is_done FROM tasks ORDER BY id DESC');
+$tasks = $stmt->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -57,8 +58,8 @@ $tasks = [];
               <?php foreach ($tasks as $task): ?>
                 <tr>
                   <!-- B：IDは整数化、タスク名はh()を使って表示する。 -->
-                  <td class="task-id"><!-- B：ID --></td>
-                  <td class="task-title"><!-- B：タスク名 --></td>
+                  <td class="task-id"><?= (int) $task['id'] ?></td>
+                  <td class="task-title"><?= h($task['title']) ?></td>
 
 
                   <!-- C：is_doneに応じて「完了」「未完了」を表示する。 -->
@@ -78,6 +79,7 @@ $tasks = [];
     <footer class="help">
       <h2>使い方</h2>
       <!-- AとB：次の同じ説明行を、各自の機能に合わせて変更する。 -->
+      <p id="entry-help">タスクはID降順に表示されます。IDとタスク名を一覧で確認できます。</p>
       <p id="entry-help">タスク名を入力して「追加する」を押してください。</p>
 
 
