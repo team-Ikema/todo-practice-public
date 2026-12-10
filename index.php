@@ -66,8 +66,14 @@ $tasks = $stmt->fetchAll();
                   <td><?= (int) $task['is_done'] === 1 ? '完了' : '未完了' ?></td>
 
 
-                  <!-- CとD：次の同じ操作欄を、各自のブランチで変更する。 -->
-                  <td><div class="actions"><a href="update.php?id=<?= (int) $task['id'] ?>">編集</a></div></td>
+<td><div class="actions"><!-- C：編集リンク / D：削除フォーム -->
+    <a href="update.php?id=<?= (int) $task['id'] ?>">編集</a> 
+    <form action="delete.php" method="post">                
+        <?= csrf_field() ?>
+        <input type="hidden" name="id" value="<?= h($task['id']) ?>">
+        <button class="button button-danger" type="submit">削除</button>
+    </form>
+</div></td>
                 </tr>
               <?php endforeach; ?>
             </tbody>
