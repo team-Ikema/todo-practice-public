@@ -2,22 +2,51 @@
 declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 
+//　保存
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_csrf();
-    // TODO（C / Update・保存）
-    // task_id()、task_title()、task_done()で入力を検証する。
-    // 対象の存在を確認し、名前と完了状態を更新してredirect_to_list()する。
+    
+    // 入力を検証する。
+    $id    = task_id($_POST['id'] ?? null);
+    $title = task_title($_POST['title'] ?? null);
+    $done  = task_done($_POST['is_done'] ?? null);
+
+    $pdo = db();
+    // 1.存在確認
+    $stmt = $pdo->prepare('SELECT id FROM tasks WHERE id = ?');
+    $stmt->execute([$id]);
+    if (!$stmt->fetch()) {
+        fail('指定したタスクは見つかりませんでした。', 404);
+    }
+
+    // 2. 更新
+    $stmt = $pdo->prepare('UPDATE tasks SET title = ?, is_done = ? WHERE id = ?');
+    $stmt->execute([$title, $done, $id]);
+
+    redirect_to_list();
     // 同じ値で保存した場合も、正常な保存として扱う。
-    not_implemented('Update（保存）');
+    
 }
 
+// 編集画面
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     header('Allow: GET, POST');
     fail('GETまたはPOSTで操作してください。', 405);
 }
 
-// TODO（C / Update・編集画面）
-// 1. task_id($_GET['id'] ?? null)でIDを検証する。
-// 2. DBから対象の1件を取得し、$taskに代入する。存在しなければfail(..., 404)。
-// 3. require __DIR__ . '/views/edit-form.php'; で用意済みのフォームを表示する。
-not_implemented('Update（編集画面）');
+// IDを検証する。
+    $id = task_id($_GET['id'] ?? null);
+
+// 2. DBから対象の1件を取得し、$taskに代入。存在しなければ404
+    $pdo = db();
+    $stmt = $pdo->prepare('SELECT id, title, is_done FROM tasks WHERE id = ?');
+    $stmt->execute([$id]);
+    $task = $stmt->fetch();
+
+    if ($task === false) {
+        fail('指定したタスクは見つかりませんでした。', 404);
+    }
+
+// 用意済みのフォームを表示
+    require __DIR__ . '/views/edit-form.php';
+
