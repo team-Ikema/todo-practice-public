@@ -26,10 +26,24 @@ $tasks = $stmt->fetchAll();
     <aside class="notice"><strong>現在は共同編集演習用の骨組みです。</strong><span>A＝追加フォーム、B＝一覧、C＝状態と編集リンク、D＝削除フォームを、このindex.phpに実装します。</span><a href="practice.php">個別処理の確認フォームを開く →</a></aside>
 
     <section class="panel" aria-labelledby="create-heading">
-      <div class="section-header"><h2 id="create-heading">タスクを追加</h2><span class="role">Create</span></div>
-      <!-- A：見本の追加フォームを参考に、POST create.phpへのフォームを作る。 -->
-      <!-- name="title"、csrf_field()、maxlength="100"、requiredを使う。 -->
-      <p class="empty-state">A：ここにタスクの追加フォームを実装します。</p>
+      <div class="section-header">
+        <h2 id="create-heading">タスクを追加</h2>
+        <span class="role">Create</span>
+      </div>
+
+      <form action="create.php" method="post" class="task-entry">
+        <?= csrf_field() ?>
+
+        <div class="field">
+          <label for="new-title">タスク名</label>
+          <input id="new-title" name="title" type="text"
+            required maxlength="100" placeholder="例：Gitの基本操作を復習する">
+        </div>
+
+        <button class="button" type="submit">追加する</button>
+      </form>
+
+      <p class="field-note">100文字以内で入力してください。</p>
     </section>
 
     <section class="panel" aria-labelledby="list-heading">
@@ -66,6 +80,7 @@ $tasks = $stmt->fetchAll();
       <h2>使い方</h2>
       <!-- AとB：次の同じ説明行を、各自の機能に合わせて変更する。 -->
       <p id="entry-help">タスクはID降順に表示されます。IDとタスク名を一覧で確認できます。</p>
+      <p id="entry-help">タスク名を入力して「追加する」を押してください。</p>
 
 
       <p>編集からタスク名と完了状態を変更できます。削除は指定した1件に対して行います。</p>
